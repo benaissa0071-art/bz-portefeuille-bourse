@@ -1,6 +1,6 @@
-// BZ Portefeuille Bourse — fonctionnement hors connexion (version 2026-12-10T19:04:51.882Z)
-const CACHE = 'bzpb-2026-12-10T19:04:51.882Z';
-const FILES = ["./","./assets/index-Bad7rcKX.css","./assets/index-CpzbWfbr.js","./apple-touch-icon.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./manifest.webmanifest"];
+// BZ Portefeuille Bourse — fonctionnement hors connexion (version 2026-12-10T19:06:35.663Z)
+const CACHE = 'bzpb-2026-12-10T19:06:35.663Z';
+const FILES = ["./","./assets/index-Bad7rcKX.css","./assets/index-VERcHqGn.js","./apple-touch-icon.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./manifest.webmanifest"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('bzpb-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -8,7 +8,8 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;   // Firebase, cours : jamais en cache
   if (r.mode === 'navigate') {
     // Page : réseau d'abord (nouvelle version), sinon copie hors connexion
-    e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(CACHE).then(x => x.put('./', c)); return res; }).catch(() => caches.match('./')));
+    // (no-cache : toujours vérifier auprès du serveur, pour recevoir une nouvelle version sans délai)
+    e.respondWith(fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => { const c = res.clone(); caches.open(CACHE).then(x => x.put('./', c)); return res; }).catch(() => caches.match('./')));
     return;
   }
   e.respondWith(caches.match(r).then(m => m || fetch(r)));
