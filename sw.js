@@ -1,6 +1,6 @@
-// BZ Portefeuille Bourse — fonctionnement hors connexion (version 2026-12-11T21:18:35.438Z)
-const CACHE = 'bzpb-2026-12-11T21:18:35.438Z';
-const FILES = ["./","./assets/exceljs.min-B9ZbWM5j.js","./assets/index-DvoYrYXI.css","./assets/index-VRScmGkf.js","./assets/xlsx-DC-I0EGu.js","./apple-touch-icon.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./manifest.webmanifest"];
+// BZ Portefeuille Bourse — fonctionnement hors connexion (version 2026-12-26T00:45:32.440Z)
+const CACHE = 'bzpb-2026-12-26T00:45:32.440Z';
+const FILES = ["./","./assets/exceljs.min-BcIg_tmA.js","./assets/index-CDrLNo9-.css","./assets/index-XefTgQBe.js","./assets/xlsx-h8I-UhXz.js","./apple-touch-icon.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./manifest.webmanifest"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('bzpb-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
