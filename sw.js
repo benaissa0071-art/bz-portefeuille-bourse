@@ -1,6 +1,6 @@
-// BZ Portefeuille Bourse — fonctionnement hors connexion (version 2026-12-27T20:26:07.901Z)
-const CACHE = 'bzpb-2026-12-27T20:26:07.901Z';
-const FILES = ["./","./assets/exceljs.min-dAjiZJ_p.js","./assets/index-CABc6eo7.js","./assets/index-Cy6AzTWt.css","./assets/xlsx-TMSxHx2F.js","./apple-touch-icon.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./manifest.webmanifest"];
+// BZ Portefeuille Bourse — fonctionnement hors connexion (version 2026-12-27T20:49:09.999Z)
+const CACHE = 'bzpb-2026-12-27T20:49:09.999Z';
+const FILES = ["./","./assets/exceljs.min--Bd2utGK.js","./assets/index-Cy6AzTWt.css","./assets/index-DBbv0xkW.js","./assets/xlsx-DHMaaivB.js","./apple-touch-icon.png","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./manifest.webmanifest"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('bzpb-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -12,5 +12,6 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => { const c = res.clone(); caches.open(CACHE).then(x => x.put('./', c)); return res; }).catch(() => caches.match('./')));
     return;
   }
-  e.respondWith(caches.match(r).then(m => m || fetch(r)));
+  // Catalogues des places (international) : mis en cache à la première consultation (consultables hors connexion)
+  e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { if (res.ok && /\/catalog\//.test(r.url)) { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); } return res; })));
 });
